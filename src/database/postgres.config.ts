@@ -42,13 +42,20 @@ export async function ensurePostgresDatabaseExists(
   await client.connect();
 
   try {
-    const result = await client.query('SELECT 1 FROM pg_database WHERE datname = $1', [config.database]);
+    const result = await client.query(
+      'SELECT 1 FROM pg_database WHERE datname = $1',
+      [config.database],
+    );
 
     if (result.rowCount === 0) {
       await client.query(`CREATE DATABASE ${quoteIdentifier(config.database)}`);
     }
   } catch (error: unknown) {
-    if (!(error instanceof Error) || !('code' in error) || error.code !== '42P04') {
+    if (
+      !(error instanceof Error) ||
+      !('code' in error) ||
+      error.code !== '42P04'
+    ) {
       throw error;
     }
   } finally {

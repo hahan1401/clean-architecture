@@ -33,7 +33,11 @@ export class AuthGuard implements CanActivate {
     }
     try {
       const payload = await this.jwtService.verifyAsync(token);
-      request['user'] = {id: payload.sub, facebookUserId: payload.facebookUserId, username: payload.username};
+      request['user'] = {
+        id: payload.sub,
+        facebookUserId: payload.facebookUserId,
+        username: payload.username,
+      };
     } catch {
       throw new UnauthorizedException();
     }

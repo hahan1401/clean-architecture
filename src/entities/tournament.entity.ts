@@ -65,7 +65,11 @@ export class Tournament {
   })
   scoringFormat: ScoringFormat;
 
-  @Column({ type: 'enum', enum: TournamentStatus, default: TournamentStatus.DRAFT })
+  @Column({
+    type: 'enum',
+    enum: TournamentStatus,
+    default: TournamentStatus.DRAFT,
+  })
   status: TournamentStatus;
 
   @Column({ type: 'date', nullable: true })
